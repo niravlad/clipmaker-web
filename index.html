@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipMaker – 9:16 Shorts Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ClipMaker</h1>
+  <p>Turn your own video into a 9:16 Short. Everything runs in your browser; nothing is uploaded.</p>
+</header>
+
+<main>
+  <section class="left">
+    <canvas id="stage" width="1080" height="1920"></canvas>
+    <div class="row">
+      <button id="btnPlay" disabled>▶ Play</button>
+      <input type="range" id="seek" min="0" max="0" step="0.05" value="0" disabled>
+      <span id="time">0.0s</span>
+    </div>
+    <button id="btnExport" class="primary" disabled>Create Short</button>
+    <div id="status" role="status"></div>
+    <a id="download" class="primary" hidden>⬇ Download</a>
+  </section>
+
+  <section class="right">
+    <div class="card">
+      <h2>1. Video</h2>
+      <input type="file" id="videoFile" accept="video/*">
+      <div class="grid">
+        <label>Start (sec)<input type="number" id="start" min="0" step="0.1" value="0"></label>
+        <label>End (sec)<input type="number" id="end" min="0" step="0.1" value="0"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Layout & look</h2>
+      <div class="grid">
+        <label>Resolution<select id="res"><option value="1080">1080 × 1920</option><option value="720">720 × 1280</option></select></label>
+        <label>Framing<select id="layout"><option value="blur">Blurred background</option><option value="gradient">Gradient background</option><option value="crop">Fill (crop sides)</option><option value="fit">Fit (black bars)</option></select></label>
+        <label>Gradient top<input type="color" id="grad1" value="#1e1b4b"></label>
+        <label>Gradient bottom<input type="color" id="grad2" value="#0f766e"></label>
+        <label>Brightness<input type="range" id="bright" min="60" max="140" value="100"></label>
+        <label>Contrast<input type="range" id="contrast" min="60" max="140" value="100"></label>
+        <label>Saturation<input type="range" id="sat" min="0" max="180" value="100"></label>
+        <label>Fade in/out (sec)<input type="number" id="fade" min="0" max="3" step="0.1" value="0"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Text <small>(drag it on the preview)</small></h2>
+      <button id="btnAddText">+ Add text</button>
+      <div id="chips" class="chips"></div>
+      <div id="textEditor" hidden>
+        <label>Text<textarea data-k="text" rows="2"></textarea></label>
+        <div class="grid">
+          <label>Font<select data-k="font"></select></label>
+          <label>Size<input type="range" data-k="size" min="24" max="220"></label>
+          <label>Color<input type="color" data-k="color"></label>
+          <label>Outline color<input type="color" data-k="outlineColor"></label>
+          <label>Outline width<input type="range" data-k="outline" min="0" max="16"></label>
+          <label>Background color<input type="color" data-k="boxColor"></label>
+          <label class="check"><input type="checkbox" data-k="box"> Background box</label>
+          <label class="check"><input type="checkbox" data-k="bold"> Bold</label>
+          <label class="check"><input type="checkbox" data-k="italic"> Italic</label>
+          <label class="check"><input type="checkbox" data-k="shadow"> Shadow</label>
+          <label>Show from (sec)<input type="number" data-k="from" min="0" step="0.1"></label>
+          <label>Until (0 = end)<input type="number" data-k="to" min="0" step="0.1"></label>
+        </div>
+        <button id="btnDelText">Delete this text</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Captions <small>(optional .srt file)</small></h2>
+      <input type="file" id="srtFile" accept=".srt,.vtt">
+      <div class="grid">
+        <label>Size<input type="range" id="capSize" min="30" max="120" value="64"></label>
+        <label>Height on screen<input type="range" id="capY" min="10" max="95" value="76"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Round logo <small>(optional)</small></h2>
+      <input type="file" id="logoFile" accept="image/*">
+      <div class="grid">
+        <label>Corner<select id="logoPos"><option value="tl">Top left</option><option value="tr" selected>Top right</option><option value="bl">Bottom left</option><option value="br">Bottom right</option></select></label>
+        <label>Size<input type="range" id="logoSize" min="60" max="320" value="140"></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<video id="video" playsinline preload="auto" hidden></video>
+<script src="app.js"></script>
+</body>
+</html>

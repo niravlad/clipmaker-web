@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0f19; color: #e5e7eb; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { padding: 16px 24px 0; max-width: 1100px; margin: auto; }
+h1 { margin: 0; font-size: 22px; }
+header p { margin: 4px 0 0; color: #9ca3af; }
+main { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 20px; padding: 16px 24px 40px; max-width: 1100px; margin: auto; }
+.left { position: sticky; top: 12px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
+#stage { width: 100%; max-height: 68vh; object-fit: contain; background: #000; border-radius: 16px; touch-action: none; cursor: move; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; min-width: 0; }
+.card { background: #131a2a; border: 1px solid #222c42; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+h2 { margin: 0 0 10px; font-size: 15px; }
+h2 small { color: #9ca3af; font-weight: 400; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; color: #9ca3af; font-size: 12px; }
+label.check { flex-direction: row; align-items: center; }
+input, select, textarea { background: #0b0f19; color: #e5e7eb; border: 1px solid #2b3650; border-radius: 8px; padding: 6px; font: inherit; width: 100%; }
+input[type=checkbox] { width: auto; }
+input[type=range] { padding: 0; }
+input[type=color] { height: 34px; padding: 2px; }
+button, a.primary { background: #1f2940; color: #e5e7eb; border: 1px solid #2b3650; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; text-align: center; text-decoration: none; }
+button:disabled { opacity: .45; cursor: default; }
+.primary, a.primary { background: #4f46e5; border-color: #4f46e5; font-weight: 600; }
+[hidden] { display: none !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button.on { border-color: #818cf8; background: #312e81; }
+#status { color: #fbbf24; min-height: 1.5em; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; } .left { position: static; } }
